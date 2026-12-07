@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Mentos — Pequenos momentos. Grandes explosões de sabor! Descubra os sabores de Mentos Pure Fresh, Fruit e Mint."
+  />
+  <title>Mentos — Pequenos momentos. Grandes explosões de sabor!</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de progresso de leitura em gradiente Mentos -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Trilha lateral interativa de progresso no scroll -->
+  <aside class="scroll-rail" id="scrollRail" aria-label="Progresso da navegação por seção">
+    <div class="scroll-rail-track" aria-hidden="true">
+      <div class="scroll-rail-fill" id="scrollRailFill"></div>
+    </div>
+    <a href="#hero" class="rail-dot is-active" data-rail-section="hero" aria-label="Ir para Hero">
+      <span class="rail-label">01 · Hero</span>
+    </a>
+    <a href="#sabores" class="rail-dot" data-rail-section="sabores" aria-label="Ir para Nossos Sabores">
+      <span class="rail-label">02 · Sabores</span>
+    </a>
+    <a href="#momentos" class="rail-dot" data-rail-section="momentos" aria-label="Ir para Momentos Mentos">
+      <span class="rail-label">03 · Momentos</span>
+    </a>
+    <a href="#universo" class="rail-dot" data-rail-section="universo" aria-label="Ir para Universo Mentos">
+      <span class="rail-label">04 · Universo</span>
+    </a>
+    <a href="#experimente" class="rail-dot" data-rail-section="experimente" aria-label="Ir para Experimente Mentos">
+      <span class="rail-label">05 · Experimente</span>
+    </a>
+  </aside>
+
+  <!-- Navegação Superior Fixa -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-shell" aria-label="Navegação principal">
+      <a href="#hero" class="brand-link" aria-label="Mentos — Início">
+        <svg class="mentos-logo" viewBox="0 0 216 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Mentos">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="216" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0095F6" />
+              <stop offset="55%" stop-color="#005EB8" />
+              <stop offset="100%" stop-color="#003B82" />
+            </linearGradient>
+            <linearGradient id="logoGloss" x1="108" y1="5" x2="108" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect x="3" y="4" width="210" height="56" rx="28" fill="url(#logoGrad)" stroke="#FFFFFF" stroke-width="3" />
+          <rect x="16" y="7" width="184" height="17" rx="8.5" fill="url(#logoGloss)" />
+          <text x="108" y="43" text-anchor="middle" fill="#FFFFFF" class="logo-wordmark">mentos</text>
+          <circle cx="190" cy="19" r="3.5" fill="#82E6FF" />
+        </svg>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#sabores" class="nav-link" data-section="sabores">Nossos Sabores</a></li>
+        <li><a href="#momentos" class="nav-link" data-section="momentos">Momentos Mentos</a></li>
+        <li><a href="#universo" class="nav-link" data-section="universo">Universo Mentos</a></li>
+        <li><a href="#experimente" class="nav-link" data-section="experimente">Experimente</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm btn-glossy" data-open-retailers>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2.5" />
+          </svg>
+          Onde Encontrar
+        </button>
+
+        <button
+          type="button"
+          class="mobile-toggle"
+          id="mobileToggle"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#sabores" class="mobile-link">Nossos Sabores</a>
+      <a href="#momentos" class="mobile-link">Momentos Mentos</a>
+      <a href="#universo" class="mobile-link">Universo Mentos</a>
+      <a href="#experimente" class="mobile-link">Experimente Mentos</a>
+      <a href="#contato" class="mobile-link">Contato &amp; Redes</a>
+      <button type="button" class="btn btn-primary btn-glossy mobile-cta" data-open-retailers>
+        Encontre Mentos Perto de Você
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         SEÇÃO 01 — HERO: IMPACTO VISUAL, POUCO TEXTO E SCROLL INTERATIVO
+         ================================================================= -->
+    <section class="hero" id="hero">
+      <!-- Fundo atmosférico gelado com anéis expansíveis no scroll -->
+      <div class="hero-atmosphere" aria-hidden="true">
+        <div class="hero-ring hero-ring-1" id="heroRing1"></div>
+        <div class="hero-ring hero-ring-2" id="heroRing2"></div>
+        <div class="hero-sheen"></div>
+      </div>
+
+      <!-- Canvas animado de cristais de frescor reagindo ao mouse e à velocidade do scroll -->
+      <canvas class="frost-canvas" id="frostCanvas" aria-hidden="true"></canvas>
+
+      <!-- Composição Minimalista e Publicitária -->
+      <div class="container hero-container">
+        <div class="hero-grid">
+          <div class="hero-copy" id="heroCopy">
+            <h1 class="hero-title reveal-hero" style="--delay: 60ms">
+              <span class="title-line">Pequenos momentos.</span>
+              <span class="title-line title-gradient">Grandes sabores!</span>
+            </h1>
+
+            <div class="hero-actions reveal-hero" style="--delay: 200ms">
+              <a href="#sabores" class="btn btn-primary btn-lg btn-glossy">
+                <span>Explorar Sabores</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Nova Imagem Principal da Hero integrada com recorte suave e animação 3D no scroll -->
+          <div class="hero-visual-stage reveal-hero" id="heroVisualStage" style="--delay: 140ms">
+            <div class="hero-product-halo" id="heroProductHalo" aria-hidden="true"></div>
+            <button
+              type="button"
+              class="hero-product-trigger"
+              data-open-flavor="pure-fresh-mint"
+              aria-label="Ver detalhes do Mentos Pure Fresh Mint"
+            >
+              <img
+                src="images/product-pure-fresh-mint.jpg"
+                alt="Pote de Mentos Pure Fresh Fresh Mint rodeado por cubos de gelo, folhas de hortelã e gotas refrescantes"
+                class="hero-product-img"
+                id="heroProductImg"
+              />
+            </button>
+          </div>
+        </div>
+
+        <a href="#sabores" class="scroll-cue" id="scrollCue" aria-label="Role para explorar">
+          <span>Role</span>
+          <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <!-- Transição Orgânica em Onda -->
+      <div class="wave-divider wave-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 96" preserveAspectRatio="none">
+          <path d="M0 44C220 96 460 98 730 46C1010 -6 1240 12 1440 54V96H0V44Z" fill="#FFFFFF" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Faixa Cinética Interativa controlada pela rolagem (Scroll Marquee) -->
+    <div class="scroll-marquee" aria-hidden="true">
+      <div class="scroll-marquee-track" id="scrollMarqueeTrack">
+        <span>MENTOS PURE FRESH</span>
+        <span class="marquee-dot">●</span>
+        <span>FRESCOR GLACIAL</span>
+        <span class="marquee-dot">●</span>
+        <span>MENTOS FRUIT</span>
+        <span class="marquee-dot">●</span>
+        <span>BUBBLE FRESH</span>
+        <span class="marquee-dot">●</span>
+        <span>WINTERGREEN</span>
+        <span class="marquee-dot">●</span>
+        <span>MENTOS MINT</span>
+        <span class="marquee-dot">●</span>
+        <span>MENTOS PURE FRESH</span>
+        <span class="marquee-dot">●</span>
+        <span>FRESCOR GLACIAL</span>
+        <span class="marquee-dot">●</span>
+        <span>MENTOS FRUIT</span>
+        <span class="marquee-dot">●</span>
+        <span>BUBBLE FRESH</span>
+        <span class="marquee-dot">●</span>
+        <span>WINTERGREEN</span>
+        <span class="marquee-dot">●</span>
+        <span>MENTOS MINT</span>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         SEÇÃO 02 — NOSSOS SABORES: DESCOBERTA DOS PRODUTOS
+         Fundo muda dinamicamente conforme o sabor selecionado ou sob o cursor
+         ================================================================= -->
+    <section class="flavors-section" id="sabores" data-active-theme="pure-fresh-mint">
+      <div class="ambient-orb orb-a" aria-hidden="true"></div>
+      <div class="ambient-orb orb-b" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div class="section-heading-group">
+            <span class="section-tag" id="flavorsTag">02 · Nossos Sabores</span>
+            <h2 class="section-title">
+              Descubra o seu <span class="accent-text" id="flavorsAccentWord">mundo de sabores</span>
+            </h2>
+            <p class="section-lead">
+              Passe o mouse ou selecione cada embalagem para sentir a atmosfera mudar — da menta
+              glacial às combinações frutadas que alegram o seu dia.
+            </p>
+          </div>
+
+          <div class="carousel-controls" aria-label="Navegar entre os sabores">
+            <button type="button" class="circle-btn" id="prevFlavorBtn" aria-label="Sabor anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button type="button" class="circle-btn" id="nextFlavorBtn" aria-label="Próximo sabor">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pílulas de Seleção Rápida -->
+        <div class="flavor-pills reveal" id="flavorPills" role="tablist" aria-label="Selecionar sabor Mentos"></div>
+
+        <!-- Palco Interativo em Destaque (Spotlight) -->
+        <div class="flavor-spotlight reveal" id="flavorSpotlight">
+          <div class="spotlight-visual">
+            <div class="spotlight-halo" id="spotlightHalo"></div>
+            <div class="spotlight-pack-frame" id="spotlightPackFrame">
+              <img
+                id="spotlightImg"
+                src="images/product-pure-fresh-mint.jpg"
+                alt="Mentos Pure Fresh Mint"
+                class="spotlight-img"
+              />
+            </div>
+            <span class="candy-bubble bubble-1" aria-hidden="true"></span>
+            <span class="candy-bubble bubble-2" aria-hidden="true"></span>
+            <span class="candy-bubble bubble-3" aria-hidden="true"></span>
+          </div>
+
+          <div class="spotlight-info">
+            <span class="spotlight-line" id="spotlightLine">Mentos Pure Fresh</span>
+            <h3 class="spotlight-name" id="spotlightName">Pure Fresh Mint</h3>
+            <p class="spotlight-tagline" id="spotlightTagline">Uma onda imediata de frescor glacial.</p>
+            <p class="spotlight-story" id="spotlightStory"></p>
+
+            <!-- Perfil Sensorial Animado -->
+            <div class="sensory-grid" aria-label="Perfil sensorial do sabor">
+              <div class="sensory-meter">
+                <div class="meter-head">
+                  <span>Refrescância</span>
+                  <strong id="meterFreshVal">98%</strong>
+                </div>
+                <div class="meter-track"><div class="meter-fill" id="meterFreshBar"></div></div>
+              </div>
+              <div class="sensory-meter">
+                <div class="meter-head">
+                  <span>Toque Frutado</span>
+                  <strong id="meterFruitVal">12%</strong>
+                </div>
+                <div class="meter-track"><div class="meter-fill" id="meterFruitBar"></div></div>
+              </div>
+              <div class="sensory-meter">
+                <div class="meter-head">
+                  <span>Explosão</span>
+                  <strong id="meterBurstVal">92%</strong>
+                </div>
+                <div class="meter-track"><div class="meter-fill" id="meterBurstBar"></div></div>
+              </div>
+            </div>
+
+            <div class="spotlight-highlights" id="spotlightHighlights"></div>
+
+            <div class="spotlight-cta-row">
+              <button type="button" class="btn btn-flavor btn-glossy" id="spotlightDiscoverBtn">
+                <span>Conhecer Esse Sabor</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+              <span class="spotlight-format" id="spotlightFormat">Pote Abre-Fácil · Goma Sem Açúcar</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vitrine Interativa de Cards de Produtos -->
+        <div class="flavor-grid" id="flavorGrid"></div>
+      </div>
+
+      <div class="wave-divider wave-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
+          <path d="M0 32C320 92 640 4 960 44C1180 72 1340 48 1440 28V84H0V32Z" fill="#FFFFFF" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SEÇÃO 03 — MOMENTOS MENTOS: IDENTIFICAÇÃO E CONEXÃO EMOCIONAL
+         ================================================================= -->
+    <section class="moments-section" id="momentos">
+      <div class="float-deco deco-orange" aria-hidden="true"></div>
+      <div class="float-deco deco-pink" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="section-tag">03 · Momentos Mentos</span>
+          <h2 class="section-title">
+            Existe um Mentos para <span class="text-rainbow">cada momento</span>
+          </h2>
+          <p class="section-lead">
+            Das risadas compartilhadas às pausas só suas, Mentos acompanha o ritmo da sua vida
+            com leveza, sabor e conexão.
+          </p>
+        </div>
+
+        <div class="moments-grid">
+          <!-- 01: Com a Família -->
+          <article class="moment-card parallax-card reveal" data-parallax-speed="18" style="--moment-accent: #FF7A00;">
+            <div class="moment-media">
+              <img
+                src="images/moment-family.jpg"
+                alt="Família sorridente compartilhando Mentos Fruit em um piquenique ensolarado"
+                loading="lazy"
+              />
+              <div class="moment-scrim"></div>
+              <span class="moment-badge">Com a Família</span>
+              <div class="moment-overlay-copy">
+                <h3>Pequenos momentos compartilhados</h3>
+                <p>Passeios, viagens e risadas espontâneas ao lado de quem você ama.</p>
+              </div>
+            </div>
+            <div class="moment-body">
+              <p>
+                Abra um tubo colorido e deixe cada um escolher o seu sabor preferido. Mentos reúne
+                gerações com o prazer simples de dividir.
+              </p>
+              <button type="button" class="moment-pair-btn" data-open-flavor="mentos-fruit">
+                Combina com Mentos Fruit →
+              </button>
+            </div>
+          </article>
+
+          <!-- 02: Com os Amigos -->
+          <article class="moment-card moment-offset parallax-card reveal" data-parallax-speed="-18" style="--moment-accent: #E91E79;">
+            <div class="moment-media">
+              <img
+                src="images/moment-friends.jpg"
+                alt="Grupo de amigos sorrindo ao pôr do sol compartilhando Mentos Pure Fresh"
+                loading="lazy"
+              />
+              <div class="moment-scrim"></div>
+              <span class="moment-badge">Com os Amigos</span>
+              <div class="moment-overlay-copy">
+                <h3>Diversão e descontração</h3>
+                <p>Encontros animados, boas conversas e sorrisos instantâneos.</p>
+              </div>
+            </div>
+            <div class="moment-body">
+              <p>
+                Na praça, no rolê ou no fim de tarde, oferecer um Mentos quebra o gelo na hora e
+                deixa qualquer encontro muito mais divertido.
+              </p>
+              <button type="button" class="moment-pair-btn" data-open-flavor="pure-fresh-bubble">
+                Combina com Bubble Fresh →
+              </button>
+            </div>
+          </article>
+
+          <!-- 03: Na Sua Rotina -->
+          <article class="moment-card parallax-card reveal" data-parallax-speed="16" style="--moment-accent: #0072CE;">
+            <div class="moment-media">
+              <img
+                src="images/moment-routine.jpg"
+                alt="Pessoa sorrindo durante pausa agradável na mesa de trabalho com Mentos Pure Fresh"
+                loading="lazy"
+              />
+              <div class="moment-scrim"></div>
+              <span class="moment-badge">Na Sua Rotina</span>
+              <div class="moment-overlay-copy">
+                <h3>Uma pausa gostosa no dia</h3>
+                <p>Aquele respiro refrescante entre estudos, reuniões e trajetos.</p>
+              </div>
+            </div>
+            <div class="moment-body">
+              <p>
+                Deixe um pote de Pure Fresh na mesa ou na mochila. Uma explosão gelada de menta
+                transforma um intervalo comum em energia renovada.
+              </p>
+              <button type="button" class="moment-pair-btn" data-open-flavor="pure-fresh-mint">
+                Combina com Pure Fresh Mint →
+              </button>
+            </div>
+          </article>
+
+          <!-- 04: Só Para Você -->
+          <article class="moment-card moment-offset parallax-card reveal" data-parallax-speed="-16" style="--moment-accent: #009E60;">
+            <div class="moment-media">
+              <img
+                src="images/moment-just-for-you.jpg"
+                alt="Jovem relaxando com fones de ouvido perto da janela curtindo um Mentos"
+                loading="lazy"
+              />
+              <div class="moment-scrim"></div>
+              <span class="moment-badge">Só Para Você</span>
+              <div class="moment-overlay-copy">
+                <h3>Aquele momento pessoal de prazer</h3>
+                <p>Fones no ouvido, playlist favorita e pura leveza no seu ritmo.</p>
+              </div>
+            </div>
+            <div class="moment-body">
+              <p>
+                Tire alguns minutos só seus. Curta a crocância por fora, a maciez por dentro e uma
+                sensação gostosa que ilumina o seu humor.
+              </p>
+              <button type="button" class="moment-pair-btn" data-open-flavor="pure-fresh-wintergreen">
+                Combina com Wintergreen →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SEÇÃO 04 — UNIVERSO MENTOS: HISTÓRIA E PERSONALIDADE DA MARCA
+         ================================================================= -->
+    <section class="universe-section" id="universo">
+      <div class="wave-divider wave-top" aria-hidden="true">
+        <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
+          <path d="M0 0H1440V32C1180 86 920 12 640 54C360 96 160 56 0 26V0Z" fill="#FFFFFF" />
+        </svg>
+      </div>
+
+      <div class="universe-glow glow-left" aria-hidden="true"></div>
+      <div class="universe-glow glow-right" aria-hidden="true"></div>
+
+      <div class="container universe-grid">
+        <div class="universe-copy reveal">
+          <span class="section-tag tag-light">04 · Universo Mentos</span>
+          <h2 class="section-title title-light">Mais do que sabor.</h2>
+          <p class="universe-subtitle">
+            Uma marca que transforma pequenos momentos em experiências especiais.
+          </p>
+          <p class="universe-text">
+            Desde 1932, a Mentos celebra a criatividade, a espontaneidade e o prazer de compartilhar
+            frescor. Do icônico tubo de balas mastigáveis às gomas Pure Fresh com centro líquido,
+            a marca — produzida pela Perfetti Van Melle — espalha sorrisos em mais de 130 países.
+          </p>
+
+          <!-- Indicadores com contagem animada -->
+          <div class="universe-stats">
+            <div class="stat-card">
+              <strong class="stat-value" data-count-to="1932">1932</strong>
+              <span>Ano de origem da marca</span>
+            </div>
+            <div class="stat-card">
+              <strong class="stat-value" data-count-to="130" data-suffix="+">130+</strong>
+              <span>Países pelo mundo</span>
+            </div>
+            <div class="stat-card">
+              <strong class="stat-value" data-count-to="100" data-suffix="%">100%</strong>
+              <span>Frescor &amp; diversão</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-white btn-lg btn-glossy" id="openStoryBtn">
+            <span>Conheça Nossa História</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Palco Orbital 3D + Linha do Tempo Interativa -->
+        <div class="universe-stage reveal">
+          <div class="orbital-panel" id="orbitalPanel">
+            <img
+              src="images/universe-candy-explosion.jpg"
+              alt="Explosão 3D de balas Mentos coloridas com gotas de frescor e fitas azuis"
+              class="orbital-bg"
+              id="orbitalBg"
+              loading="lazy"
+            />
+            <div class="orbit-ring ring-outer" id="orbitRingOuter" aria-hidden="true"></div>
+            <div class="orbit-ring ring-inner" id="orbitRingInner" aria-hidden="true"></div>
+
+            <!-- Balas Mentos 3D Flutuantes -->
+            <span class="floating-candy fc-1" aria-hidden="true"></span>
+            <span class="floating-candy fc-2" aria-hidden="true"></span>
+            <span class="floating-candy fc-3" aria-hidden="true"></span>
+            <span class="floating-candy fc-4" aria-hidden="true"></span>
+
+            <!-- Card Interativo da Linha do Tempo -->
+            <div class="timeline-card">
+              <div class="timeline-tabs" id="timelineTabs" role="tablist" aria-label="Linha do tempo Mentos">
+                <button type="button" class="timeline-tab is-active" data-year-index="0" role="tab" aria-selected="true">1932</button>
+                <button type="button" class="timeline-tab" data-year-index="1" role="tab" aria-selected="false">Anos 50</button>
+                <button type="button" class="timeline-tab" data-year-index="2" role="tab" aria-selected="false">70–90</button>
+                <button type="button" class="timeline-tab" data-year-index="3" role="tab" aria-selected="false">Hoje</button>
+              </div>
+              <div class="timeline-content" id="timelineContent">
+                <span class="timeline-pill" id="timelinePill">Capítulo · 1932</span>
+                <h3 id="timelineTitle">Nasce uma ideia refrescante</h3>
+                <p id="timelineDesc">
+                  Os irmãos Michael e Pierre van Melle criam uma bala mastigável sabor hortelã na
+                  Polônia, dando origem ao ícone que conquistaria o planeta.
+                </p>
+              </div>
+              <div class="timeline-footer">
+                <span>💙 Criado pela Perfetti Van Melle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wave-divider wave-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
+          <path d="M0 42C240 2 520 88 860 38C1120 0 1320 28 1440 52V84H0V42Z" fill="#F2F9FF" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SEÇÃO 05 — EXPERIMENTE MENTOS: CONVERSÃO E DIRECIONAMENTO
+         ================================================================= -->
+    <section class="experience-section" id="experimente">
+      <div class="experience-glow" id="experienceGlow" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="experience-card reveal">
+          <span class="section-tag">05 · Experimente Mentos</span>
+          <h2 class="section-title">
+            Já escolheu o seu <span class="accent-text" id="experienceAccent">favorito?</span>
+          </h2>
+          <p class="section-lead experience-lead">
+            Encontre o seu sabor preferido e leve mais diversão para os seus momentos do dia a dia.
+          </p>
+
+          <!-- Vitrine em Leque Interativo dos 5 Produtos -->
+          <div class="experience-fan" id="experienceFan"></div>
+
+          <div class="experience-cta-wrap">
+            <button type="button" class="btn btn-primary btn-xl btn-glossy" id="experienceBuyBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.5" />
+              </svg>
+              <span>Encontre Mentos Perto de Você</span>
+            </button>
+            <p class="experience-note">
+              Direcionamento rápido para varejistas parceiros, supermercados e marketplaces oficiais.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       SEÇÃO 06 — FOOTER: REDES SOCIAIS, CONTATO E INSTITUCIONAL
+       ================================================================= -->
+  <footer class="site-footer" id="contato">
+    <div class="wave-divider wave-top" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0 0H1440V32C1160 80 860 12 560 50C320 80 140 50 0 24V0Z" fill="#DCEFFF" />
+      </svg>
+    </div>
+
+    <div class="container footer-grid">
+      <!-- Marca e Redes Sociais -->
+      <div class="footer-brand">
+        <a href="#hero" class="brand-link" aria-label="Voltar ao topo — Mentos">
+          <svg class="mentos-logo" viewBox="0 0 216 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Mentos">
+            <rect x="3" y="4" width="210" height="56" rx="28" fill="url(#logoGrad)" stroke="#FFFFFF" stroke-width="3" />
+            <rect x="16" y="7" width="184" height="17" rx="8.5" fill="url(#logoGloss)" />
+            <text x="108" y="43" text-anchor="middle" fill="#FFFFFF" class="logo-wordmark">mentos</text>
+            <circle cx="190" cy="19" r="3.5" fill="#82E6FF" />
+          </svg>
+        </a>
+        <p class="footer-desc">
+          Pequenos momentos. Grandes explosões de sabor! Levando frescor, diversão e conexão
+          para o cotidiano em mais de 130 países.
+        </p>
+
+        <div class="social-row" aria-label="Redes sociais oficiais da Mentos">
+          <a href="https://www.instagram.com/mentosbrasil/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram Mentos Brasil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+            </svg>
+          </a>
+          <a href="https://www.tiktok.com/@mentosbrasil" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="TikTok Mentos Brasil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/@MentosBrasil" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube Mentos Brasil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+              <polygon points="10,9.2 15.5,12 10,14.8" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/MentosBrasil/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook Mentos Brasil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links de Navegação -->
+      <div class="footer-col">
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="#sabores">Nossos Produtos</a></li>
+          <li><a href="#momentos">Momentos Mentos</a></li>
+          <li><a href="#universo">Universo Mentos</a></li>
+          <li><button type="button" class="footer-link-btn" id="footerStoryBtn">Nossa História</button></li>
+          <li><button type="button" class="footer-link-btn" data-open-retailers>Onde Encontrar</button></li>
+        </ul>
+      </div>
+
+      <!-- Contato e Institucional -->
+      <div class="footer-col">
+        <h3>Contato &amp; Institucional</h3>
+        <p class="footer-inst">
+          <strong>Mentos</strong> é uma marca global do grupo
+          <strong>Perfetti Van Melle</strong>, dedicada a criar experiências refrescantes e
+          divertidas com excelência em qualidade.
+        </p>
+        <div class="footer-pill-actions">
+          <button type="button" class="footer-pill-btn" id="openContactBtn">Fale com o SAC</button>
+          <button type="button" class="footer-pill-btn" id="openPrivacyBtn">Política de Privacidade</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="footerYear">2026</span> Perfetti Van Melle — Mentos. Todos os direitos reservados.</p>
+      <p>Experiência Institucional da Marca · Frescor &amp; Sabor no Mundo Todo</p>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante Voltar ao Topo -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+    ↑
+  </button>
+
+  <!-- =================================================================
+       MODAIS INTERATIVOS (SABOR, PARCEIROS DE COMPRA, HISTÓRIA, CONTATO, PRIVACIDADE)
+       ================================================================= -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box" id="modalBox">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Fechar janela">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
